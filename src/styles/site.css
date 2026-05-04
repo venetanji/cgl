@@ -1,0 +1,121 @@
+/* =============================================================
+   Site-level utilities (not part of the canonical design system)
+   Keep this file tiny — anything visual belongs in cgl-tokens.css
+   ============================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+main {
+  display: block;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+img {
+  display: block;
+}
+
+/* Visually hidden helper (used by skip-link, screen-reader text) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--cgl-ink);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  z-index: 100;
+  transition: top var(--dur-fast) var(--ease);
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Site-wide section spacing rhythm */
+.site-main {
+  min-height: 60dvh;
+}
+
+/* Sticky footer wrapper */
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.site-shell > main {
+  flex: 1;
+}
+
+/* Markdown article niceties on top of .cgl-typography */
+.prose img {
+  margin: 1.5em 0;
+  border-radius: var(--radius-lg);
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+}
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--cgl-hairline);
+  padding: 10px 12px;
+  text-align: left;
+}
+.prose th {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cgl-mute);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+.prose li {
+  margin-bottom: 0.4em;
+}
+.prose code {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  font-size: 0.9em;
+  background: var(--cgl-yellow);
+  padding: 2px 6px;
+  border-radius: 4px;
+}

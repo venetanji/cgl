@@ -1,0 +1,295 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/cgl/Band.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+import Button from '../components/cgl/Button.astro';
+import Proofs from '../components/cgl/Proofs.astro';
+import StageRow from '../components/cgl/StageRow.astro';
+import QuoteGrid from '../components/cgl/QuoteGrid.astro';
+import ProgramCard from '../components/sections/ProgramCard.astro';
+import Calendar from '../components/sections/Calendar.astro';
+import { PROOFS } from '../data/proofs';
+import { getCollection } from 'astro:content';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Common Ground Literacy"
+  description="A structured, compassion-first English-language literacy program teaching ages 2 through adult. Founded in Hong Kong, 2012. Practice good language."
+>
+  <!-- HERO -->
+  <Band tone="cream" class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <Eyebrow tone="orange">Common Ground Literacy · Hong Kong · since 2012</Eyebrow>
+        <Chapter as="h1">
+          Your child's <u>literacy voice</u>, from age&nbsp;2 to adult.
+        </Chapter>
+        <p class="lede">
+          A structured, compassion-first English-language literacy program — in person and online.
+          We grow voices, not test scores.
+        </p>
+        <div class="cta-row">
+          <Button href="/book" variant="primary" size="lg">Book a sample class</Button>
+          <Button href="/progress-plan" variant="ghost">See the Progress Plan</Button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/assets/photo-homepage.jpg" alt="Children practising literacy together" />
+      </div>
+    </div>
+  </Band>
+
+  <!-- PROOF POINTS -->
+  <Band tone="mint">
+    <div class="block-head">
+      <Eyebrow tone="green">By the numbers</Eyebrow>
+      <h2 class="cgl-chapter">208 mapped skills. <u>Four stages.</u> One growing voice.</h2>
+    </div>
+    <Proofs items={PROOFS} />
+  </Band>
+
+  <!-- WHOLE-VOICE -->
+  <Band tone="cream">
+    <div class="two-col">
+      <div>
+        <Eyebrow tone="teal">The whole-voice approach</Eyebrow>
+        <h2 class="cgl-chapter">Not what to think — <u>how</u>.</h2>
+      </div>
+      <div>
+        <p>
+          The challenge for modern education, and literacy education in particular, is to devise
+          an approach that achieves learning and growth in <strong>all</strong> students.
+        </p>
+        <p>
+          Listening, speaking, reading and writing — practiced together, every level. Mistakes
+          are how learning happens. We plan for them. The result is a self-sustaining,
+          self-improving voice the student carries into life beyond school.
+        </p>
+        <p>
+          <a href="/why-cgl">Read more about the whole-voice approach →</a>
+        </p>
+      </div>
+    </div>
+  </Band>
+
+  <!-- STAGES -->
+  <Band tone="cream">
+    <div class="block-head">
+      <Eyebrow tone="orange">The Progress Plan</Eyebrow>
+      <h2 class="cgl-chapter">Four stages. <u>One curriculum.</u></h2>
+      <p class="block-sub">Each stage anchors one phase of growth — from first words to a fully shaped voice.</p>
+    </div>
+    <StageRow />
+    <p class="block-cta">
+      <Button href="/progress-plan" variant="ghost">Explore the Progress Plan →</Button>
+    </p>
+  </Band>
+
+  <!-- PROGRAMS -->
+  <Band tone="yellow">
+    <div class="block-head">
+      <Eyebrow tone="orange">Five ways to learn with us</Eyebrow>
+      <h2 class="cgl-chapter"><u>Programs</u> for every voice.</h2>
+    </div>
+    <div class="programs-grid">
+      {programs.map((p) => (
+        <ProgramCard
+          name={p.data.name}
+          age={p.data.age}
+          sign={p.data.sign}
+          levelTag={p.data.levelTag}
+          stages={p.data.stages}
+          summary={p.data.summary}
+        />
+      ))}
+    </div>
+    <p class="block-cta">
+      <Button href="/programs" variant="primary">See all programs →</Button>
+    </p>
+  </Band>
+
+  <!-- TESTIMONIALS -->
+  <Band tone="cream">
+    <div class="block-head">
+      <Eyebrow tone="green">In four languages</Eyebrow>
+      <h2 class="cgl-chapter">What <u>parents</u> tell us.</h2>
+      <p class="block-sub">
+        Multilingual parent testimonials are brand gold. We never reorder them to put English
+        first.
+      </p>
+    </div>
+    <QuoteGrid />
+  </Band>
+
+  <!-- CALENDAR -->
+  <Band tone="cream">
+    <div class="block-head">
+      <Eyebrow tone="teal">Academic year</Eyebrow>
+      <h2 class="cgl-chapter">Three terms, <u>year-round</u>.</h2>
+      <p class="block-sub">
+        Scheduling for the next term opens the month before. Availability of classes is limited.
+      </p>
+    </div>
+    <Calendar />
+  </Band>
+
+  <!-- FINAL CTA -->
+  <Band tone="salmon">
+    <div class="final">
+      <Eyebrow tone="orange">Ready when you are</Eyebrow>
+      <h2 class="cgl-chapter">A 30-minute sample class. <u>No pressure.</u></h2>
+      <p>Book a session. Find out where your child starts on the Progress Plan.</p>
+      <Button href="/book" variant="primary" size="lg">Book a sample class →</Button>
+    </div>
+  </Band>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 64px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  .hero-text .cgl-eyebrow {
+    margin-bottom: 14px;
+  }
+  .hero-text h1 {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-hero);
+    margin: 0 0 18px;
+    text-decoration: none;
+  }
+  .hero-text h1 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 10px;
+    color: var(--cgl-orange-text);
+    text-decoration-color: var(--cgl-orange);
+  }
+  .lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--cgl-mute);
+    max-width: 540px;
+    margin: 0 0 28px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-art img {
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .block-head {
+    margin-bottom: 32px;
+    max-width: 720px;
+  }
+  .block-head .cgl-eyebrow {
+    margin-bottom: 10px;
+  }
+  .block-head h2 {
+    font-size: var(--fs-h1);
+    margin: 0 0 12px;
+    text-decoration: none;
+  }
+  .block-head h2 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .block-sub {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--cgl-ink);
+    margin: 0;
+    max-width: 56ch;
+  }
+  .block-cta {
+    margin-top: 32px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  .two-col h2 {
+    font-size: var(--fs-h1);
+    text-decoration: none;
+    margin: 8px 0 0;
+  }
+  .two-col h2 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .two-col a {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    color: var(--cgl-teal-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .two-col a:hover {
+    color: var(--cgl-orange-text);
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .final {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .final h2 {
+    font-size: var(--fs-h1);
+    margin: 12px 0 16px;
+    text-decoration: none;
+  }
+  .final h2 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .final p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cgl-ink);
+    margin: 0 0 24px;
+  }
+</style>

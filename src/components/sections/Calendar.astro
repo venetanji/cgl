@@ -1,0 +1,102 @@
+---
+import { ACADEMIC_CALENDAR } from '../../data/calendar';
+---
+
+<div class="calendar">
+  {ACADEMIC_CALENDAR.map((term, i) => (
+    <div class="term">
+      <div class="term-head">
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <div class="name">{term.name}</div>
+          <div class="season">{term.season}</div>
+        </div>
+      </div>
+      <ul>
+        {term.rows.map((row) => (
+          <li>
+            <span class="month">{row.month}</span>
+            <span class="activity">{row.activity}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  @media (max-width: 880px) {
+    .calendar {
+      grid-template-columns: 1fr;
+    }
+  }
+  .term {
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    padding: 24px 24px 20px;
+    box-shadow: var(--shadow-soft);
+  }
+  .term-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 2px dotted var(--cgl-hairline);
+    margin-bottom: 12px;
+  }
+  .term:nth-child(1) .num { color: var(--cgl-orange-text); }
+  .term:nth-child(2) .num { color: var(--cgl-green-text); }
+  .term:nth-child(3) .num { color: var(--cgl-teal-text); }
+  .num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+  .season {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--cgl-mute);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .month {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cgl-orange-text);
+    align-self: center;
+  }
+  .activity {
+    color: var(--cgl-ink);
+  }
+</style>

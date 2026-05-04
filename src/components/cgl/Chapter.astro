@@ -1,0 +1,13 @@
+---
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const { as = 'h2', class: extra } = Astro.props;
+const Tag = as;
+---
+
+<Tag class:list={['cgl-chapter', extra]}>
+  <slot />
+</Tag>

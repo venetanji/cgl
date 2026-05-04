@@ -1,0 +1,23 @@
+---
+import Quote from './Quote.astro';
+import { TESTIMONIALS } from '../../data/testimonials';
+---
+
+<div class="quote-grid">
+  {TESTIMONIALS.map((t) => (
+    <Quote text={t.text} attribution={t.attribution} lang={t.lang} />
+  ))}
+</div>
+
+<style>
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 680px) {
+    .quote-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

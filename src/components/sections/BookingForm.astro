@@ -1,0 +1,130 @@
+---
+import { CONTACT } from '../../data/contact';
+---
+
+<form
+  class="booking-form"
+  action={`mailto:${CONTACT.parents}`}
+  method="post"
+  enctype="text/plain"
+>
+  <h3>Book a sample class</h3>
+  <p class="lead">Free, 30 minutes, no pressure. Teacher Mike will be in touch within 48 hours.</p>
+
+  <label>
+    <span>Parent name</span>
+    <input type="text" name="parent_name" placeholder="e.g. Mei Lin Chan" required />
+  </label>
+
+  <label>
+    <span>Email</span>
+    <input type="email" name="email" placeholder="you@email.com" required />
+  </label>
+
+  <label>
+    <span>Child age & program</span>
+    <select name="program">
+      <option value="pre-literacy">2–6 — Pre-Literacy</option>
+      <option value="foundations">4–10 — Foundations</option>
+      <option value="catch-up">8–16 — Catch-Up</option>
+      <option value="voice-growth">12+ / adult — Voice Growth</option>
+      <option value="custom">Custom</option>
+    </select>
+  </label>
+
+  <label>
+    <span>Mode</span>
+    <select name="mode">
+      <option value="hk">In person · Hong Kong</option>
+      <option value="online">Online · Zoom</option>
+      <option value="either">Either</option>
+    </select>
+  </label>
+
+  <label>
+    <span>Anything else? (optional)</span>
+    <textarea name="notes" rows="3" placeholder="A school transition, a specific goal, a question…"></textarea>
+  </label>
+
+  <button class="cgl-btn cgl-btn--primary submit" type="submit">Book now →</button>
+
+  <p class="note">
+    This form opens your email client. Or write to <a href={`mailto:${CONTACT.parents}`}>{CONTACT.parents}</a>.
+  </p>
+</form>
+
+<style>
+  .booking-form {
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    padding: 32px 32px 28px;
+    box-shadow: var(--shadow-card-hover);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .lead {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--cgl-ink);
+    margin: 0 0 6px;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  label span {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cgl-mute);
+  }
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--cgl-ink);
+    background: var(--cgl-page);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    width: 100%;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 0;
+    border-color: var(--cgl-teal);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  .submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .note {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--cgl-mute);
+    margin: 4px 0 0;
+    text-align: center;
+  }
+  .note a {
+    color: var(--cgl-teal-text);
+    text-decoration: underline;
+  }
+</style>

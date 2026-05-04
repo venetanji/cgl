@@ -1,0 +1,376 @@
+/* =============================================================
+   COMMON GROUND LITERACY — UNIFIED DESIGN TOKENS v2
+   For website + marketing surfaces (decks, flyers, social, ads)
+   Imports the base brand tokens and extends them with:
+     · Deeper / accessible variants
+     · Learning Badge color family (8 colors)
+     · Stage Portrait color family (4 stages)
+     · Marketing scale (poster / hero) typography
+     · Ad / proof-point / sticker / pattern tokens
+   ============================================================= */
+
+@import url("./cgl-base.css");
+
+:root {
+  /* ----------------------------------------------------------
+     ACCESSIBLE TYPE COLORS
+     The wordmark primaries are vivid; on white they fail
+     contrast at body sizes. Use *-deep for any text/icon
+     under 24px. The bright primaries stay for display, fills,
+     wordmark artwork and 24px+ display headlines.
+     ---------------------------------------------------------- */
+  --cgl-orange-text:   #B86A0E;  /* AA on cream at 15-18px */
+  --cgl-green-text:    #2F7A24;
+  --cgl-teal-text:     #1F7888;
+  --cgl-ochre-text:    #6E5D1B;
+
+  /* ----------------------------------------------------------
+     LEARNING BADGE FAMILY
+     Eight badges from the Progress Plan. Each pairs with a
+     stage. Use the *-fill for badge surfaces (50% opacity
+     mixed with paper feel) and *-ink for the badge label.
+     ---------------------------------------------------------- */
+  --badge-participator:    #E8867D;  /* coral — Stage 1 */
+  --badge-performer:       #F4B84D;  /* amber */
+  --badge-practicer:       #F2D547;  /* lemon */
+  --badge-planner:         #BFE36A;  /* lime */
+  --badge-perceiver:       #7CC9D6;  /* sky */
+  --badge-narrator:        #B69BD8;  /* lilac */
+  --badge-appreciation:    #E89BB5;  /* rose */
+  --badge-self-expression: #4A4A4A;  /* graphite — Stage 4, the 'voice' */
+
+  /* ----------------------------------------------------------
+     STAGE PORTRAIT FAMILY (1 → 4)
+     Four warm earthen tints, growing from sprout → bloom.
+     ---------------------------------------------------------- */
+  --stage-1: #F4B84D;  /* sprout — amber */
+  --stage-2: #5BB04C;  /* leaf — green */
+  --stage-3: #3FB3C8;  /* sky — teal */
+  --stage-4: #C77F18;  /* harvest — deep orange */
+
+  /* ----------------------------------------------------------
+     MARKETING TYPE SCALE (in addition to base scale)
+     For posters, decks, flyers — bigger than website hero.
+     ---------------------------------------------------------- */
+  --fs-poster:        clamp(3rem, 11vw, 8rem);    /* up to 128px */
+  --fs-marketing-h1:  clamp(2.5rem, 8vw, 6rem);   /* up to 96px */
+  --fs-claim:         clamp(1.5rem, 3vw, 2.25rem); /* 24-36px */
+  --fs-proof:         clamp(1rem, 1.5vw, 1.25rem);
+  --fs-sticker-label: 0.8125rem;  /* 13px */
+  --fs-ad-cta:        1.125rem;
+
+  /* ----------------------------------------------------------
+     LAYOUT SURFACES
+     Marketing surfaces have known print sizes. Tokens make
+     them snap to spec at 96dpi.
+     ---------------------------------------------------------- */
+  --w-a4:        794px;   /* 210mm @ 96dpi */
+  --h-a4:        1123px;  /* 297mm @ 96dpi */
+  --w-slide:     1920px;
+  --h-slide:     1080px;
+  --w-ig-square: 1080px;
+  --w-ig-story:  1080px;
+  --h-ig-story:  1920px;
+
+  /* ----------------------------------------------------------
+     PATTERNS — the "Big Prize" letterform motif
+     Use as background for celebratory / kid-facing surfaces:
+     wrapping paper, sticker sheet, badge envelope.
+     ---------------------------------------------------------- */
+  /* root-absolute so it survives Vite's CSS hashing into /_astro/ */
+  --cgl-pattern-letters:
+    url("/assets/pattern-letters.svg");
+  --cgl-pattern-letters-bg: #6FA3D6;   /* sky-blue ground from gift wrap */
+
+  /* ----------------------------------------------------------
+     EXTRA RADII / BORDERS for marketing
+     ---------------------------------------------------------- */
+  --radius-poster:  20px;
+  --border-thick:   2px solid var(--cgl-ink);
+  --border-card:    1px solid var(--cgl-hairline);
+
+  /* ----------------------------------------------------------
+     SHADOWS used on stickers and pop-up cards
+     ---------------------------------------------------------- */
+  --shadow-sticker: 0 1px 0 rgba(59,59,59,0.20), 0 4px 12px rgba(59,59,59,0.10);
+  --shadow-poster:  0 12px 40px rgba(59,59,59,0.18);
+}
+
+/* =============================================================
+   COMPONENT-LEVEL CLASSES
+   These are the unified building blocks — use across web AND
+   marketing material so a poster, a slide, a flyer, and a
+   webpage all share the same vocabulary.
+   ============================================================= */
+
+/* --- Lockup -------------------------------------------------- */
+.cgl-lockup        { display: inline-flex; align-items: center; gap: 12px; }
+.cgl-lockup img    { display: block; height: 56px; width: auto; }
+.cgl-lockup--lg img{ height: 96px; }
+.cgl-lockup--sm img{ height: 36px; }
+
+/* --- Eyebrow / kicker --------------------------------------- */
+.cgl-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cgl-orange-text);
+}
+.cgl-eyebrow--green { color: var(--cgl-green-text); }
+.cgl-eyebrow--teal  { color: var(--cgl-teal-text); }
+.cgl-eyebrow--ochre { color: var(--cgl-ochre-text); }
+
+/* --- Underlined chapter heading (the brand 'tic') ----------- */
+.cgl-chapter {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  color: var(--cgl-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  text-decoration-skip-ink: none;
+}
+
+/* --- Marketing hero / poster headline ----------------------- */
+.cgl-poster-h {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-poster);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--cgl-ink);
+}
+
+/* --- Tagline cluster ---------------------------------------- */
+.cgl-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-claim);
+  line-height: 1.2;
+  color: var(--cgl-mute);
+}
+
+/* --- Buttons ------------------------------------------------ */
+.cgl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-ad-cta);
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+.cgl-btn--primary   { background: var(--cgl-orange); color: #fff; }
+.cgl-btn--primary:hover { background: var(--cgl-orange-deep); }
+.cgl-btn--ghost     { background: transparent; color: var(--cgl-ink); border: 2px solid var(--cgl-ink); padding: 12px 20px; }
+.cgl-btn--ghost:hover { background: var(--cgl-page); }
+.cgl-btn--green     { background: var(--cgl-green); color: #fff; }
+.cgl-btn--teal      { background: var(--cgl-teal); color: #fff; }
+.cgl-btn--lg        { padding: 18px 30px; font-size: 1.25rem; }
+
+/* --- Street-sign badge (the level / module marker) ---------- */
+/* SVG-shaped octagonal-corners road sign. Use as breadcrumb,
+   level marker, deck slide tag, sticker. */
+.cgl-streetsign {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--cgl-ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 28px;
+  /* clipped chamfered hexagon shape */
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 50%
+  );
+  border: 0;
+  position: relative;
+  filter: drop-shadow(0 1px 0 rgba(59,59,59,0.25));
+}
+.cgl-streetsign__top {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.cgl-streetsign__bot {
+  font-size: 0.875rem;
+  margin-top: 4px;
+  border-top: 1.5px solid var(--cgl-ink);
+  padding-top: 4px;
+  min-width: 90px;
+}
+.cgl-streetsign--orange { background: var(--cgl-orange); color: #fff; }
+.cgl-streetsign--orange .cgl-streetsign__bot { border-color: #fff; }
+.cgl-streetsign--green  { background: var(--cgl-green); color: #fff; }
+.cgl-streetsign--green  .cgl-streetsign__bot { border-color: #fff; }
+.cgl-streetsign--teal   { background: var(--cgl-teal);  color: #fff; }
+.cgl-streetsign--teal   .cgl-streetsign__bot { border-color: #fff; }
+
+/* --- Learning Badge (circular emblem) ----------------------- */
+.cgl-badge {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-ui);
+  color: var(--cgl-ink);
+  position: relative;
+  box-shadow: var(--shadow-sticker);
+  background: #fff;
+}
+.cgl-badge__glyph { width: 42px; height: 42px; margin-bottom: 4px; }
+.cgl-badge__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cgl-badge--participator    { background: var(--badge-participator); color: #fff; }
+.cgl-badge--performer       { background: var(--badge-performer); }
+.cgl-badge--practicer       { background: var(--badge-practicer); }
+.cgl-badge--planner         { background: var(--badge-planner); }
+.cgl-badge--perceiver       { background: var(--badge-perceiver); }
+.cgl-badge--narrator        { background: var(--badge-narrator); color: #fff; }
+.cgl-badge--appreciation    { background: var(--badge-appreciation); }
+.cgl-badge--self-expression { background: var(--badge-self-expression); color: #fff; }
+
+/* --- Proof-point row (stats) -------------------------------- */
+.cgl-proofs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+}
+.cgl-proof__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1;
+  color: var(--cgl-ink);
+}
+.cgl-proof__num--orange { color: var(--cgl-orange-text); }
+.cgl-proof__num--green  { color: var(--cgl-green-text); }
+.cgl-proof__num--teal   { color: var(--cgl-teal-text); }
+.cgl-proof__lbl {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cgl-mute);
+  margin-top: 6px;
+}
+
+/* --- Multilingual quote card -------------------------------- */
+.cgl-quote {
+  background: var(--cgl-card);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  position: relative;
+}
+.cgl-quote__lang {
+  position: absolute;
+  top: 14px; right: 18px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--cgl-mute);
+  text-transform: uppercase;
+}
+.cgl-quote__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--cgl-ink);
+  margin: 0 0 14px;
+}
+.cgl-quote__attr {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--cgl-mute);
+}
+
+/* --- Stage Portrait ----------------------------------------- */
+.cgl-stage {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.cgl-stage__art {
+  width: 140px; height: 140px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+  position: relative;
+}
+.cgl-stage__num {
+  position: absolute; top: -10px; left: -10px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--cgl-ink); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+.cgl-stage__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--cgl-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-bottom: 4px;
+}
+.cgl-stage__sub {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--cgl-mute);
+  letter-spacing: 0.06em;
+}
+
+/* --- Pattern panel (Big-Prize letters) ---------------------- */
+.cgl-pattern {
+  background-color: var(--cgl-pattern-letters-bg);
+  background-image: var(--cgl-pattern-letters);
+  background-size: 280px 280px;
+  background-repeat: repeat;
+}
+.cgl-pattern--cream { background-color: var(--cgl-page); }
+.cgl-pattern--mint  { background-color: var(--cgl-mint-mist); }
+
+/* --- Page bands --------------------------------------------- */
+.cgl-band {
+  padding: var(--section-pad-y) 24px;
+}
+.cgl-band--mint    { background: var(--cgl-mint-mist); }
+.cgl-band--salmon  { background: var(--cgl-salmon); }
+.cgl-band--cream   { background: var(--cgl-page); }
+.cgl-band--yellow  { background: var(--cgl-yellow); }
+.cgl-container { max-width: var(--container-max); margin: 0 auto; }
+.cgl-container--narrow { max-width: var(--container-narrow); margin: 0 auto; }
+
+/* --- Hairline rule ------------------------------------------ */
+.cgl-rule {
+  border: 0;
+  border-top: 2px dotted var(--cgl-hairline);
+  margin: 2em 0;
+}

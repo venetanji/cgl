@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/cgl/Band.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+import Proofs from '../components/cgl/Proofs.astro';
+import BookingForm from '../components/sections/BookingForm.astro';
+import { PROOFS_COMPACT } from '../data/proofs';
+import { CONTACT } from '../data/contact';
+---
+
+<Base
+  title="Book a sample class"
+  description="Free 30-minute sample class. See where your child starts on the Progress Plan. Receive a written Portrait + Report. No pressure, no sales pitch."
+>
+  <Band tone="cream" class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <Eyebrow tone="green">Sample class · 30 min · free</Eyebrow>
+        <Chapter as="h1">
+          See where your child <u>starts</u> on the Progress Plan.
+        </Chapter>
+        <p class="lede">
+          Every CGL student begins with a Literacy Assessment — a Portrait of where they are now,
+          and a plain-language Report of where to grow next. Book a 30-minute sample session with
+          Teacher Mike. No pressure, no sales pitch.
+        </p>
+        <Proofs items={PROOFS_COMPACT} />
+      </div>
+      <aside class="form-aside">
+        <BookingForm />
+      </aside>
+    </div>
+  </Band>
+
+  <Band tone="mint">
+    <div class="info">
+      <div>
+        <Eyebrow tone="green">What happens next</Eyebrow>
+        <h2>Three steps. <u>Two emails.</u></h2>
+        <ol>
+          <li>
+            <strong>You write to us.</strong> Use the form here, or email us directly. Tell us
+            your child's age, school, and anything specific (a transition, a goal, a worry).
+          </li>
+          <li>
+            <strong>We schedule a 30-minute session.</strong> In person in Hong Kong, or online
+            via Zoom. Pick whichever suits.
+          </li>
+          <li>
+            <strong>You get a Portrait + Report.</strong> A written assessment of where your
+            child is and where they can go next. Yours to keep, regardless of what you decide.
+          </li>
+        </ol>
+      </div>
+      <div>
+        <Eyebrow tone="teal">Direct contact</Eyebrow>
+        <h2>Or skip the form.</h2>
+        <ul class="contacts">
+          <li>
+            <span class="lbl">Parents</span>
+            <a href={`mailto:${CONTACT.parents}`}>{CONTACT.parents}</a>
+          </li>
+          <li id="educators">
+            <span class="lbl">Educators</span>
+            <a href={`mailto:${CONTACT.educators}`}>{CONTACT.educators}</a>
+            <p class="meta">For schools, learning centres, and educators interested in custom syllabus, assessment design, and CGL methodology.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Band>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 64px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  .hero-text .cgl-eyebrow {
+    margin-bottom: 12px;
+  }
+  .hero-text h1 {
+    font-size: var(--fs-h1);
+    line-height: 1.1;
+    margin: 0 0 18px;
+    text-decoration: none;
+  }
+  .hero-text h1 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    color: var(--cgl-orange-text);
+    text-decoration-color: var(--cgl-orange);
+  }
+  .lede {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--cgl-ink);
+    max-width: 540px;
+    margin: 0 0 32px;
+  }
+  .form-aside {
+    position: sticky;
+    top: 96px;
+  }
+
+  .info {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .info {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  .info h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+    margin: 8px 0 18px;
+    text-decoration: none;
+  }
+  .info h2 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .info ol {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .info ol li {
+    counter-increment: step;
+    padding: 18px 22px 18px 60px;
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    position: relative;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .info ol li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--cgl-orange-text);
+  }
+  .info ol strong {
+    color: var(--cgl-ink);
+  }
+
+  .contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .contacts li {
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+  }
+  .contacts .lbl {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cgl-mute);
+    margin-bottom: 4px;
+  }
+  .contacts a {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--cgl-teal-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .contacts a:hover {
+    color: var(--cgl-orange-text);
+  }
+  .contacts .meta {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--cgl-mute);
+  }
+</style>

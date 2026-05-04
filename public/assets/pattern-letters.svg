@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" font-family="Georgia, serif" font-weight="700" font-size="36">
+  <text x="20" y="50" fill="#E8842A" transform="rotate(-12 20 50)">a</text>
+  <text x="80" y="40" fill="#ffffff" transform="rotate(8 80 40)">b</text>
+  <text x="140" y="60" fill="#5BB04C" transform="rotate(-22 140 60)">g</text>
+  <text x="210" y="42" fill="#E8842A" transform="rotate(15 210 42)">k</text>
+  <text x="252" y="78" fill="#ffffff" transform="rotate(-6 252 78)">p</text>
+  <text x="40" y="110" fill="#3FB3C8" transform="rotate(20 40 110)">r</text>
+  <text x="100" y="120" fill="#E8842A" transform="rotate(-8 100 120)">o</text>
+  <text x="170" y="118" fill="#ffffff" transform="rotate(14 170 118)">b</text>
+  <text x="230" y="130" fill="#5BB04C" transform="rotate(-18 230 130)">a</text>
+  <text x="14" y="170" fill="#5BB04C" transform="rotate(10 14 170)">k</text>
+  <text x="76" y="186" fill="#3FB3C8" transform="rotate(-14 76 186)">p</text>
+  <text x="148" y="178" fill="#E8842A" transform="rotate(22 148 178)">g</text>
+  <text x="210" y="194" fill="#ffffff" transform="rotate(-10 210 194)">r</text>
+  <text x="32" y="240" fill="#ffffff" transform="rotate(-20 32 240)">o</text>
+  <text x="104" y="248" fill="#5BB04C" transform="rotate(8 104 248)">a</text>
+  <text x="170" y="240" fill="#E8842A" transform="rotate(-12 170 240)">b</text>
+  <text x="234" y="252" fill="#3FB3C8" transform="rotate(16 234 252)">k</text>
+</svg>

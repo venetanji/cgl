@@ -1,0 +1,26 @@
+---
+interface Props {
+  tone?: 'cream' | 'mint' | 'salmon' | 'yellow';
+  width?: 'normal' | 'narrow';
+  id?: string;
+  class?: string;
+}
+
+const { tone = 'cream', width = 'normal', id, class: extra } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'cgl-band',
+    tone === 'mint' && 'cgl-band--mint',
+    tone === 'salmon' && 'cgl-band--salmon',
+    tone === 'cream' && 'cgl-band--cream',
+    tone === 'yellow' && 'cgl-band--yellow',
+    extra,
+  ]}
+>
+  <div class:list={['cgl-container', width === 'narrow' && 'cgl-container--narrow']}>
+    <slot />
+  </div>
+</section>

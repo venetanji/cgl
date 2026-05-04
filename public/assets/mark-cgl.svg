@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  
+  <rect width="256" height="256" rx="40" fill="#FFFCF3"></rect>
+  <g font-family="&#39;Plantagenet Cherokee&#39;, &#39;Cardo&#39;, &#39;Vollkorn&#39;, Georgia, serif" font-weight="400" font-size="160" text-anchor="middle">
+    <text x="60" y="180" fill="#E8842A">c</text>
+    <text x="128" y="180" fill="#5BB04C">g</text>
+    <text x="196" y="180" fill="#3FB3C8">l</text>
+  </g>
+</svg>

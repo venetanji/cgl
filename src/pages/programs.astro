@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/cgl/Band.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+import Button from '../components/cgl/Button.astro';
+import ProgramCard from '../components/sections/ProgramCard.astro';
+import { getCollection, render } from 'astro:content';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+
+const programsWithContent = await Promise.all(
+  programs.map(async (p) => ({ entry: p, ...(await render(p)) }))
+);
+---
+
+<Base
+  title="Programs"
+  description="Five ways to learn with CGL — Pre-Literacy, Foundations, Catch-Up, Voice Growth, and Custom. In person in Hong Kong, or online via Zoom."
+>
+  <Band tone="cream" class="head">
+    <Eyebrow tone="orange">Programs</Eyebrow>
+    <Chapter as="h1">
+      Five ways to learn with us. <u>One Progress Plan.</u>
+    </Chapter>
+    <p class="lede">
+      Every program runs against the same Progress Plan and produces the same Literacy Assessment
+      Report — Portrait + Report — at the start and end of each term. Choose by age and need.
+    </p>
+  </Band>
+
+  <Band tone="yellow">
+    <div class="grid">
+      {programsWithContent.map(({ entry, Content }) => (
+        <ProgramCard
+          name={entry.data.name}
+          age={entry.data.age}
+          sign={entry.data.sign}
+          levelTag={entry.data.levelTag}
+          stages={entry.data.stages}
+          summary={entry.data.summary}
+        >
+          <div class="prose">
+            <Content />
+          </div>
+        </ProgramCard>
+      ))}
+    </div>
+  </Band>
+
+  <Band tone="cream">
+    <div class="bottom">
+      <Chapter as="h2">Not sure which one?</Chapter>
+      <p>
+        Book a 30-minute sample class. Teacher Mike will help you find the right starting point.
+      </p>
+      <Button href="/book" variant="primary" size="lg">Book a sample class →</Button>
+    </div>
+  </Band>
+</Base>
+
+<style>
+  .head .cgl-eyebrow {
+    margin-bottom: 12px;
+  }
+  .head h1 {
+    font-size: var(--fs-h1);
+    text-decoration: none;
+    margin: 0 0 16px;
+  }
+  .head h1 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cgl-mute);
+    line-height: 1.5;
+    max-width: 720px;
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .prose :global(p) {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 0.8em;
+    color: var(--cgl-ink);
+  }
+  .prose :global(strong) {
+    font-weight: 700;
+  }
+  .prose :global(ul) {
+    padding-left: 1.2em;
+    margin: 0 0 0.8em;
+  }
+  .prose :global(li) {
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .prose :global(blockquote) {
+    border-left: 2px solid var(--cgl-orange);
+    padding-left: 0.8em;
+    margin: 0.8em 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--cgl-mute);
+  }
+  .bottom {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .bottom h2 {
+    font-size: var(--fs-h2);
+    margin: 0 0 12px;
+  }
+  .bottom p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--cgl-ink);
+    margin: 0 0 22px;
+  }
+</style>

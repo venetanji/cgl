@@ -1,0 +1,114 @@
+---
+import Base from './Base.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  persona: 'founder' | 'dog';
+  category: string;
+}
+
+const { title, description, date, persona, category } = Astro.props;
+
+const fmt = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' });
+const eyebrowText = persona === 'dog' ? `DDMHW · ${category}` : `Founder · ${category}`;
+---
+
+<Base
+  title={title}
+  description={description}
+  type="article"
+  publishedTime={date}
+>
+  <article class="post cgl-band cgl-band--cream">
+    <div class="cgl-container cgl-container--narrow prose">
+      <header class="head">
+        <Eyebrow tone={persona === 'dog' ? 'teal' : 'orange'}>{eyebrowText}</Eyebrow>
+        <Chapter as="h1">{title}</Chapter>
+        <p class="meta">
+          <time datetime={date.toISOString()}>{fmt.format(date)}</time>
+        </p>
+        <hr class="cgl-rule" />
+      </header>
+
+      <slot />
+
+      <hr class="cgl-rule" />
+      <p class="back">
+        <a href="/ddmhw">← Back to all DDMHW posts</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post {
+    padding-top: 56px;
+    padding-bottom: 96px;
+  }
+  .head .cgl-eyebrow {
+    margin-bottom: 10px;
+  }
+  .meta {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--cgl-mute);
+    margin: 4px 0 0;
+  }
+  .back {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    margin-top: 24px;
+  }
+  .back a {
+    color: var(--cgl-teal-text);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--cgl-hairline);
+  }
+  .back a:hover {
+    color: var(--cgl-orange-text);
+  }
+  .prose :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-h2);
+    margin-top: 1.8em;
+    margin-bottom: 0.4em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .prose :global(h3) {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    margin-top: 1.5em;
+    margin-bottom: 0.4em;
+  }
+  .prose :global(p) {
+    font-size: var(--fs-body);
+    line-height: var(--lh-article);
+    margin: 0 0 1em;
+  }
+  .prose :global(blockquote) {
+    border-left: 3px solid var(--cgl-teal);
+    padding-left: 1.25em;
+    margin: 1.5em 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cgl-ink);
+  }
+  .prose :global(a) {
+    color: var(--cgl-teal-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose :global(a:hover) {
+    color: var(--cgl-orange-text);
+  }
+</style>

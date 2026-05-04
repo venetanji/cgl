@@ -1,0 +1,29 @@
+---
+interface Props {
+  variant?: 'primary' | 'ghost' | 'green' | 'teal';
+  size?: 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  ['aria-label']?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  class: extraClass,
+  ...rest
+} = Astro.props;
+
+const classes = ['cgl-btn', `cgl-btn--${variant}`, size === 'lg' ? 'cgl-btn--lg' : '', extraClass]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a class={classes} href={href} {...rest}><slot /></a>
+) : (
+  <button class={classes} type={type} {...rest}><slot /></button>
+)}

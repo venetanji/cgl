@@ -1,0 +1,82 @@
+---
+import Streetsign from '../cgl/Streetsign.astro';
+
+interface Props {
+  name: string;
+  age: string;
+  sign: 'orange' | 'green' | 'teal' | 'white';
+  levelTag: string;
+  stages: string;
+  summary: string;
+}
+
+const { name, age, sign, levelTag, stages, summary } = Astro.props;
+---
+
+<article class="program-card">
+  <div class="signpost">
+    <Streetsign top={name} bottom={age} variant={sign} />
+  </div>
+  <div class="body">
+    <div class="meta">
+      <span class="lt">{levelTag}</span>
+      <span class="stages">{stages}</span>
+    </div>
+    <h3 class="title">{name}</h3>
+    <p class="summary">{summary}</p>
+    <slot />
+  </div>
+</article>
+
+<style>
+  .program-card {
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    padding: 28px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+  }
+  .program-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  .signpost {
+    display: flex;
+    align-self: flex-start;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cgl-mute);
+  }
+  .meta .lt {
+    color: var(--cgl-orange-text);
+    font-weight: 700;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .summary {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--cgl-ink);
+  }
+</style>

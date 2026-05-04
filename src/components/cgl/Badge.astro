@@ -1,0 +1,44 @@
+---
+import { getBadge, type BadgeSlug } from '../../data/badges';
+
+interface Props {
+  badge: BadgeSlug;
+  size?: number;
+  showLabel?: boolean;
+  showLevel?: boolean;
+}
+
+const { badge, size = 120, showLabel = true, showLevel = false } = Astro.props;
+
+const data = getBadge(badge);
+
+const glyphSize = Math.round(size * 0.35);
+const glyphStyle = data.invertGlyph
+  ? `width:${glyphSize}px;height:${glyphSize}px;filter:brightness(0) invert(1);`
+  : `width:${glyphSize}px;height:${glyphSize}px;`;
+const wrapperStyle = `width:${size}px;height:${size}px;`;
+---
+
+<div class="badge-wrap">
+  <span class={`cgl-badge cgl-badge--${data.slug}`} style={wrapperStyle}>
+    <img class="cgl-badge__glyph" src={data.glyph} alt="" style={glyphStyle} />
+    {showLabel && <span class="cgl-badge__label">{data.label}</span>}
+  </span>
+  {showLevel && <span class="level">Level {data.level}</span>}
+</div>
+
+<style>
+  .badge-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .level {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--cgl-mute);
+    text-transform: uppercase;
+  }
+</style>

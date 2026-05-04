@@ -1,0 +1,27 @@
+---
+import type { Proof } from '../../data/proofs';
+
+interface Props {
+  items: readonly Proof[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="cgl-proofs">
+  {items.map((p) => (
+    <div>
+      <div
+        class:list={[
+          'cgl-proof__num',
+          p.tone === 'orange' && 'cgl-proof__num--orange',
+          p.tone === 'green' && 'cgl-proof__num--green',
+          p.tone === 'teal' && 'cgl-proof__num--teal',
+        ]}
+      >
+        {p.num}
+      </div>
+      <div class="cgl-proof__lbl">{p.label}</div>
+    </div>
+  ))}
+</div>

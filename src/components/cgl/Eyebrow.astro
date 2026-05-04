@@ -1,0 +1,14 @@
+---
+interface Props {
+  tone?: 'orange' | 'green' | 'teal' | 'ochre';
+  as?: 'div' | 'p' | 'span';
+}
+
+const { tone = 'orange', as = 'div' } = Astro.props;
+const Tag = as;
+const cls = ['cgl-eyebrow', tone !== 'orange' && `cgl-eyebrow--${tone}`].filter(Boolean).join(' ');
+---
+
+<Tag class={cls}>
+  <slot />
+</Tag>

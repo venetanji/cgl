@@ -1,0 +1,20 @@
+---
+interface Props {
+  ground?: 'sky' | 'cream' | 'mint';
+  class?: string;
+}
+
+const { ground = 'sky', class: extra } = Astro.props;
+const cls = [
+  'cgl-pattern',
+  ground === 'cream' && 'cgl-pattern--cream',
+  ground === 'mint' && 'cgl-pattern--mint',
+  extra,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={cls}>
+  <slot />
+</div>

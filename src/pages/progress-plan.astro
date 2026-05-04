@@ -1,0 +1,349 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/cgl/Band.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+import Streetsign from '../components/cgl/Streetsign.astro';
+import Badge from '../components/cgl/Badge.astro';
+import StagePortrait from '../components/cgl/StagePortrait.astro';
+import BadgeGrid from '../components/cgl/BadgeGrid.astro';
+import Button from '../components/cgl/Button.astro';
+import { STAGES } from '../data/stages';
+
+const stageVariant = (n: number): 'orange' | 'green' | 'teal' | 'white' => {
+  if (n === 1) return 'orange';
+  if (n === 2) return 'green';
+  if (n === 3) return 'teal';
+  return 'white';
+};
+
+const totalSkills = STAGES.flatMap((s) => s.levels).reduce(
+  (sum, l) =>
+    sum + l.skillsListening + l.skillsSpeaking + l.skillsReading + l.skillsWriting,
+  0
+);
+
+const summaryRows = STAGES.flatMap((s) => s.levels).filter((l) => !l.inDevelopment);
+---
+
+<Base
+  title="The Progress Plan"
+  description="The CGL curriculum: 4 stages, 8 literacy levels, 208 mapped listening, speaking, reading, and writing skills. Anchored by 8 Learning Badges."
+>
+  <Band tone="cream" class="head">
+    <Eyebrow tone="orange">The Progress Plan</Eyebrow>
+    <Chapter as="h1">
+      <u>Four stages.</u> Eight levels. 208 mapped skills.
+    </Chapter>
+    <p class="lede">
+      The Progress Plan is the curriculum of language and literacy skills students learn over the
+      course of their education with CGL. It is organised over four stages and is part of CGL's
+      whole-voice approach to literacy education.
+    </p>
+  </Band>
+
+  {STAGES.map((s) => (
+    <Band tone={s.n % 2 === 0 ? 'cream' : 'cream'} id={`stage-${s.n}`} class="stage-band">
+      <div class="stage-grid">
+        <div class="portrait">
+          <StagePortrait stage={s.n} title={s.title} sublabel={s.subtitle} />
+          <p class="metaphor"><em>{s.metaphor}.</em> {s.blurb}</p>
+        </div>
+        <div class="copy">
+          <Eyebrow tone={s.n === 1 ? 'orange' : s.n === 2 ? 'green' : s.n === 3 ? 'teal' : 'ochre'}>
+            Stage {s.n}
+          </Eyebrow>
+          <h2 class="stage-title">{s.title}</h2>
+          <p class="purpose">{s.purpose}</p>
+
+          {s.levels.map((l) => (
+            <div class="level">
+              <div class="level-head">
+                <Streetsign
+                  top={l.short}
+                  bottom={`Level ${l.n}`}
+                  variant={stageVariant(s.n)}
+                />
+                <div class="level-badge">
+                  <Badge badge={l.badge as any} size={88} showLabel={false} />
+                  <div>
+                    <div class="badge-name">{l.badge}</div>
+                    {l.inDevelopment && <div class="dev">In development</div>}
+                  </div>
+                </div>
+              </div>
+              {!l.inDevelopment && (
+                <div class="counts">
+                  <span><strong>{l.skillsListening}</strong> listening</span>
+                  <span><strong>{l.skillsSpeaking}</strong> speaking</span>
+                  <span><strong>{l.skillsReading}</strong> reading</span>
+                  <span><strong>{l.skillsWriting}</strong> writing</span>
+                  <span class="total"><strong>{l.skillsListening + l.skillsSpeaking + l.skillsReading + l.skillsWriting}</strong> total</span>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Band>
+  ))}
+
+  <Band tone="mint" id="badges">
+    <div class="block-head">
+      <Eyebrow tone="green">Eight Learning Badges</Eyebrow>
+      <h2 class="cgl-chapter">
+        One per skill. <u>Earned, not awarded.</u>
+      </h2>
+      <p class="lede">
+        Each level has a badge that names the kind of literacy work a student is doing —
+        Participator, Performer, Practicer, Planner, Perceiver, Narrator, Appreciation,
+        Self-Expression. Levels 6–8 are in development.
+      </p>
+    </div>
+    <BadgeGrid />
+  </Band>
+
+  <Band tone="cream">
+    <div class="block-head">
+      <Eyebrow tone="teal">By the numbers</Eyebrow>
+      <h2 class="cgl-chapter"><u>{totalSkills}</u> mapped skills across five active levels.</h2>
+    </div>
+
+    <table class="summary">
+      <thead>
+        <tr>
+          <th>Level</th>
+          <th>Listening</th>
+          <th>Speaking</th>
+          <th>Reading</th>
+          <th>Writing</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {summaryRows.map((l) => (
+          <tr>
+            <td><strong>L{l.n}</strong> · {l.short}</td>
+            <td>{l.skillsListening}</td>
+            <td>{l.skillsSpeaking}</td>
+            <td>{l.skillsReading}</td>
+            <td>{l.skillsWriting}</td>
+            <td><strong>{l.skillsListening + l.skillsSpeaking + l.skillsReading + l.skillsWriting}</strong></td>
+          </tr>
+        ))}
+        <tr class="footer-row">
+          <td><strong>Active L1–L5</strong></td>
+          <td>{summaryRows.reduce((a, l) => a + l.skillsListening, 0)}</td>
+          <td>{summaryRows.reduce((a, l) => a + l.skillsSpeaking, 0)}</td>
+          <td>{summaryRows.reduce((a, l) => a + l.skillsReading, 0)}</td>
+          <td>{summaryRows.reduce((a, l) => a + l.skillsWriting, 0)}</td>
+          <td><strong>{totalSkills}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </Band>
+
+  <Band tone="salmon">
+    <div class="cta-block">
+      <Chapter as="h2">Find your stage in 30 minutes.</Chapter>
+      <p>Book a sample class. We will send you a written Portrait + Report.</p>
+      <Button href="/book" variant="primary" size="lg">Book a sample class →</Button>
+    </div>
+  </Band>
+</Base>
+
+<style>
+  .head h1 {
+    font-size: var(--fs-h1);
+    text-decoration: none;
+    margin: 0 0 16px;
+  }
+  .head h1 :global(u),
+  .lede :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cgl-mute);
+    line-height: 1.5;
+    max-width: 760px;
+    margin: 0;
+  }
+  .head .cgl-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .stage-band {
+    border-top: 2px dotted var(--cgl-hairline);
+  }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .stage-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+  .portrait {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 96px;
+  }
+  .metaphor {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--cgl-mute);
+    margin: 0;
+  }
+  .stage-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-h1);
+    line-height: 1.1;
+    margin: 8px 0 12px;
+  }
+  .purpose {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--cgl-ink);
+    margin: 0 0 28px;
+  }
+  .level {
+    margin-bottom: 32px;
+    padding: 24px 24px 20px;
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+  .level-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .level-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    text-transform: capitalize;
+  }
+  .dev {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cgl-orange-text);
+  }
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--cgl-mute);
+    border-top: 1px dotted var(--cgl-hairline);
+    padding-top: 14px;
+  }
+  @media (max-width: 540px) {
+    .counts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .counts strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--cgl-ink);
+    line-height: 1;
+  }
+  .counts .total strong {
+    color: var(--cgl-orange-text);
+  }
+
+  .block-head {
+    margin-bottom: 32px;
+    max-width: 720px;
+  }
+  .block-head .cgl-eyebrow {
+    margin-bottom: 10px;
+  }
+  .block-head h2 {
+    font-size: var(--fs-h1);
+    margin: 0 0 12px;
+    text-decoration: none;
+  }
+  .block-head h2 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  .summary {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--cgl-card);
+    border: 1px solid var(--cgl-hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .summary th,
+  .summary td {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border-bottom: 1px solid var(--cgl-hairline);
+  }
+  .summary th {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--cgl-mute);
+    text-transform: uppercase;
+    background: var(--cgl-page);
+  }
+  .summary tr.footer-row td {
+    font-family: var(--font-display);
+    border-top: 2px dotted var(--cgl-hairline);
+    background: var(--cgl-yellow);
+    border-bottom: 0;
+  }
+
+  .cta-block {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .cta-block h2 {
+    font-size: var(--fs-h2);
+    margin: 0 0 12px;
+  }
+  .cta-block p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--cgl-ink);
+    margin: 0 0 24px;
+  }
+</style>

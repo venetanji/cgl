@@ -1,0 +1,103 @@
+---
+import Base from './Base.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  band?: 'cream' | 'mint' | 'salmon' | 'yellow';
+  image?: string;
+  publishedTime?: Date;
+  type?: 'website' | 'article';
+}
+
+const { title, description, eyebrow, band = 'cream', image, publishedTime, type = 'website' } = Astro.props;
+---
+
+<Base
+  title={title}
+  description={description}
+  image={image}
+  type={type}
+  publishedTime={publishedTime}
+>
+  <article class={`editorial cgl-band cgl-band--${band}`}>
+    <div class="cgl-container cgl-container--narrow prose">
+      <header class="ed-head">
+        {eyebrow && <Eyebrow tone="orange">{eyebrow}</Eyebrow>}
+        <Chapter as="h1">{title}</Chapter>
+        {description && <p class="lede">{description}</p>}
+        <hr class="cgl-rule" />
+      </header>
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .editorial {
+    padding-top: 56px;
+    padding-bottom: 96px;
+  }
+  .ed-head {
+    margin-bottom: 24px;
+  }
+  .ed-head .cgl-eyebrow {
+    margin-bottom: 12px;
+  }
+  .lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: var(--cgl-mute);
+    margin: 0 0 12px;
+    max-width: 720px;
+  }
+  .prose :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-h2);
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .prose :global(h3) {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    margin-top: 1.6em;
+    margin-bottom: 0.4em;
+  }
+  .prose :global(p) {
+    font-size: var(--fs-body);
+    line-height: var(--lh-article);
+    margin: 0 0 1em;
+  }
+  .prose :global(blockquote) {
+    border-left: 3px solid var(--cgl-orange);
+    padding-left: 1.25em;
+    margin: 1.5em 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--cgl-ink);
+  }
+  .prose :global(strong) {
+    color: var(--cgl-ink);
+    font-weight: 700;
+  }
+  .prose :global(a) {
+    color: var(--cgl-teal-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose :global(a:hover) {
+    color: var(--cgl-orange-text);
+  }
+</style>

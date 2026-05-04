@@ -1,0 +1,37 @@
+---
+import Badge from './Badge.astro';
+import { BADGES } from '../../data/badges';
+
+interface Props {
+  size?: number;
+  showLevel?: boolean;
+}
+
+const { size = 110, showLevel = true } = Astro.props;
+---
+
+<div class="badge-grid">
+  {BADGES.map((b) => (
+    <Badge badge={b.slug} size={size} showLevel={showLevel} />
+  ))}
+</div>
+
+<style>
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    justify-items: center;
+  }
+  @media (min-width: 980px) {
+    .badge-grid {
+      grid-template-columns: repeat(8, 1fr);
+      gap: 18px;
+    }
+  }
+  @media (max-width: 540px) {
+    .badge-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

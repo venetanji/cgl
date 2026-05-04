@@ -1,0 +1,49 @@
+---
+interface Props {
+  stage: 1 | 2 | 3 | 4;
+  title: string;
+  sublabel: string;
+  showNumber?: boolean;
+  href?: string;
+  size?: number;
+}
+
+const { stage, title, sublabel, showNumber = true, href, size = 140 } = Astro.props;
+const art = `/assets/stages/stage-${stage}.svg`;
+
+const Wrapper = href ? 'a' : 'div';
+---
+
+{href ? (
+  <a class="cgl-stage stage-link" href={href}>
+    <span class="cgl-stage__art" style={`width:${size}px;height:${size}px;`}>
+      <img src={art} alt="" style={`width:${size}px;height:${size}px;`} />
+      {showNumber && <span class="cgl-stage__num">{stage}</span>}
+    </span>
+    <div class="cgl-stage__title">{title}</div>
+    <div class="cgl-stage__sub">{sublabel}</div>
+  </a>
+) : (
+  <div class="cgl-stage">
+    <span class="cgl-stage__art" style={`width:${size}px;height:${size}px;`}>
+      <img src={art} alt="" style={`width:${size}px;height:${size}px;`} />
+      {showNumber && <span class="cgl-stage__num">{stage}</span>}
+    </span>
+    <div class="cgl-stage__title">{title}</div>
+    <div class="cgl-stage__sub">{sublabel}</div>
+  </div>
+)}
+
+<style>
+  .stage-link {
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .stage-link:hover {
+    transform: translateY(-3px);
+  }
+  .stage-link:hover .cgl-stage__title {
+    text-decoration-color: var(--cgl-orange);
+  }
+</style>

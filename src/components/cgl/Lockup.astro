@@ -1,0 +1,28 @@
+---
+interface Props {
+  variant?: 'horizontal' | 'stacked' | 'mark';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  alt?: string;
+}
+
+const { variant = 'horizontal', size = 'md', href, alt = 'Common Ground Literacy' } = Astro.props;
+
+const SRC = {
+  horizontal: '/assets/logo-cgl-horizontal.svg',
+  stacked: '/assets/logo-cgl-stacked.jpg',
+  mark: '/assets/mark-cgl.svg',
+}[variant];
+
+const HEIGHT = { sm: 36, md: 56, lg: 96 }[size];
+---
+
+{href ? (
+  <a class="cgl-lockup" href={href}>
+    <img src={SRC} alt={alt} style={`height:${HEIGHT}px;`} />
+  </a>
+) : (
+  <span class="cgl-lockup">
+    <img src={SRC} alt={alt} style={`height:${HEIGHT}px;`} />
+  </span>
+)}

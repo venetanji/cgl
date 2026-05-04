@@ -1,0 +1,24 @@
+---
+interface Props {
+  text: string;
+  attribution: string;
+  lang: 'EN' | '中' | 'FR' | 'KR';
+}
+
+const { text, attribution, lang } = Astro.props;
+
+const langAttr =
+  lang === 'EN' ? 'en' : lang === '中' ? 'zh' : lang === 'FR' ? 'fr' : 'ko';
+---
+
+<blockquote class="cgl-quote" lang={langAttr}>
+  <span class="cgl-quote__lang" aria-hidden="true">{lang}</span>
+  <p class="cgl-quote__text">{text}</p>
+  <footer class="cgl-quote__attr">{attribution}</footer>
+</blockquote>
+
+<style>
+  blockquote.cgl-quote {
+    margin: 0;
+  }
+</style>

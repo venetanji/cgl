@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#FFFCF3"></rect>
+  <g font-family="&#39;Plantagenet Cherokee&#39;, &#39;Cardo&#39;, &#39;Vollkorn&#39;, Georgia, serif" font-weight="400" font-size="44" text-anchor="middle">
+    <text x="14" y="46" fill="#E8842A">c</text>
+    <text x="32" y="46" fill="#5BB04C">g</text>
+    <text x="50" y="46" fill="#3FB3C8">l</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <line x1="8" y1="22" x2="56" y2="22"></line>
+  <line x1="8" y1="30" x2="56" y2="30"></line>
+  <line x1="8" y1="38" x2="56" y2="38"></line>
+  <line x1="8" y1="46" x2="56" y2="46"></line>
+  <ellipse cx="22" cy="38" rx="4" ry="3" fill="currentColor"></ellipse>
+  <line x1="26" y1="38" x2="26" y2="20"></line>
+  <ellipse cx="40" cy="30" rx="4" ry="3" fill="currentColor"></ellipse>
+  <line x1="44" y1="30" x2="44" y2="14"></line>
+</svg>

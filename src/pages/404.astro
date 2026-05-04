@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/cgl/Band.astro';
+import Eyebrow from '../components/cgl/Eyebrow.astro';
+import Chapter from '../components/cgl/Chapter.astro';
+import Button from '../components/cgl/Button.astro';
+---
+
+<Base
+  title="Page not found"
+  description="That page is no longer here. Use the navigation to find what you were looking for."
+  noindex
+>
+  <Band tone="cream">
+    <div class="block">
+      <Eyebrow tone="orange">404</Eyebrow>
+      <Chapter as="h1"><u>Lost a letter.</u></Chapter>
+      <p>
+        That page is no longer here, or never was. The Progress Plan never lets a student lose
+        their place, but websites are not always so kind.
+      </p>
+      <div class="cta-row">
+        <Button href="/" variant="primary">Back home</Button>
+        <Button href="/progress-plan" variant="ghost">See the Progress Plan</Button>
+      </div>
+    </div>
+  </Band>
+</Base>
+
+<style>
+  .block {
+    max-width: 600px;
+    margin: 32px auto 64px;
+    text-align: center;
+  }
+  .block .cgl-eyebrow {
+    margin-bottom: 12px;
+  }
+  .block h1 {
+    font-size: var(--fs-hero);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    text-decoration: none;
+  }
+  .block h1 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 10px;
+    color: var(--cgl-orange-text);
+    text-decoration-color: var(--cgl-orange);
+  }
+  p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--cgl-ink);
+    margin: 0 0 28px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+</style>

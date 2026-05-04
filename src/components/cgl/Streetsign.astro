@@ -1,0 +1,51 @@
+---
+interface Props {
+  top: string;
+  bottom: string;
+  variant?: 'white' | 'orange' | 'green' | 'teal';
+  href?: string;
+  size?: 'sm' | 'md';
+}
+
+const { top, bottom, variant = 'white', href, size = 'md' } = Astro.props;
+
+const classes = [
+  'cgl-streetsign',
+  variant !== 'white' ? `cgl-streetsign--${variant}` : '',
+  size === 'sm' ? 'cgl-streetsign--sm' : '',
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a class={classes} href={href}>
+    <span class="cgl-streetsign__top">{top}</span>
+    <span class="cgl-streetsign__bot">{bottom}</span>
+  </a>
+) : (
+  <span class={classes}>
+    <span class="cgl-streetsign__top">{top}</span>
+    <span class="cgl-streetsign__bot">{bottom}</span>
+  </span>
+)}
+
+<style>
+  a.cgl-streetsign {
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  a.cgl-streetsign:hover {
+    transform: translateY(-2px);
+  }
+  .cgl-streetsign--sm {
+    padding: 8px 18px;
+  }
+  .cgl-streetsign--sm .cgl-streetsign__top {
+    font-size: 0.8125rem;
+  }
+  .cgl-streetsign--sm .cgl-streetsign__bot {
+    font-size: 0.75rem;
+    min-width: 70px;
+  }
+</style>

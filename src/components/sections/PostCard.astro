@@ -1,0 +1,93 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  date: Date;
+  summary: string;
+  persona: 'founder' | 'dog';
+  category: string;
+}
+
+const { href, title, date, summary, persona, category } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' });
+const tone = persona === 'dog' ? 'teal' : 'orange';
+---
+
+<article class="post-card">
+  <a href={href} class="link">
+    <div class:list={['eyebrow', `tone-${tone}`]}>
+      DDMHW · {category}
+    </div>
+    <h3 class="title">{title}</h3>
+    <p class="summary">{summary}</p>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{fmt.format(date)}</time>
+      <span class="arrow">→</span>
+    </p>
+  </a>
+</article>
+
+<style>
+  .post-card {
+    padding: 28px 0;
+    border-bottom: 2px dotted var(--cgl-hairline);
+  }
+  .post-card:first-child {
+    padding-top: 0;
+  }
+  .link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .link:hover .title {
+    text-decoration-color: var(--cgl-orange);
+  }
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cgl-orange-text);
+    margin-bottom: 8px;
+  }
+  .tone-teal {
+    color: var(--cgl-teal-text);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-base) var(--ease);
+  }
+  .summary {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--cgl-ink);
+    margin: 0 0 10px;
+    max-width: 64ch;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--cgl-mute);
+    margin: 0;
+  }
+  .arrow {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--cgl-orange);
+  }
+</style>

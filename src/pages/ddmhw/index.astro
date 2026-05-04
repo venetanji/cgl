@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/cgl/Band.astro';
+import Eyebrow from '../../components/cgl/Eyebrow.astro';
+import Chapter from '../../components/cgl/Chapter.astro';
+import PostCard from '../../components/sections/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('blog', (e) => !e.data.draft);
+const posts = all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Base
+  title="DDMHW · Dog Did My Homework"
+  description="Notes on teaching, language, mistakes, and television. Hosted by Dog (a.k.a. Teacher Mike). Articles, lists, and the occasional rant."
+>
+  <Band tone="cream" class="head">
+    <Eyebrow tone="teal">DDMHW</Eyebrow>
+    <Chapter as="h1"><u>Dog Did</u> My Homework.</Chapter>
+    <p class="lede">
+      "DDMHW stands for <strong>Dog Did My Homework</strong> and is a blog hosted by me, Dog. I post
+      articles, videos, links, lists, answer questions, write, and generally share good literacy
+      teaching practices and pedagogy. I'm a good boy."
+    </p>
+    <p class="meta-note">
+      The blog has not been updated since October 2021. The posts have aged well and are kept
+      here for reference.
+    </p>
+  </Band>
+
+  <Band tone="cream">
+    <div class="post-list">
+      {posts.map((p) => (
+        <PostCard
+          href={`/ddmhw/${p.id}`}
+          title={p.data.title}
+          date={p.data.date}
+          summary={p.data.summary}
+          persona={p.data.persona}
+          category={p.data.category}
+        />
+      ))}
+    </div>
+  </Band>
+</Base>
+
+<style>
+  .head h1 {
+    font-size: var(--fs-h1);
+    text-decoration: none;
+    margin: 0 0 16px;
+  }
+  .head h1 :global(u) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    color: var(--cgl-teal-text);
+    text-decoration-color: var(--cgl-teal);
+  }
+  .lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cgl-mute);
+    line-height: 1.5;
+    max-width: 720px;
+    margin: 0 0 16px;
+  }
+  .lede :global(strong) {
+    color: var(--cgl-ink);
+    font-style: normal;
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+  .meta-note {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--cgl-mute);
+    border-left: 3px solid var(--cgl-orange);
+    padding-left: 12px;
+    margin: 16px 0 0;
+    max-width: 600px;
+  }
+  .post-list {
+    max-width: 760px;
+  }
+</style>

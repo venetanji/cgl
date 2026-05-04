@@ -1,0 +1,164 @@
+---
+import { CONTACT } from '../../data/contact';
+import { PRIMARY_NAV } from '../../data/nav';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="cgl-container">
+    <div class="grid">
+      <div class="brand-block">
+        <img src="/assets/logo-cgl-stacked.jpg" alt="Common Ground Literacy" />
+        <p class="tag">
+          <em>{CONTACT.tagline}</em>
+        </p>
+        <p class="founded">Hong Kong · since {CONTACT.founded}</p>
+      </div>
+
+      <nav class="links" aria-label="Footer">
+        <h3>Pages</h3>
+        <ul>
+          {PRIMARY_NAV.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+          <li><a href="/book">Book a sample class</a></li>
+        </ul>
+      </nav>
+
+      <div class="contact">
+        <h3>Contact</h3>
+        <ul>
+          <li>
+            <span class="lbl">Parents</span>
+            <a href={`mailto:${CONTACT.parents}`}>{CONTACT.parents}</a>
+          </li>
+          <li>
+            <span class="lbl">Educators</span>
+            <a href={`mailto:${CONTACT.educators}`}>{CONTACT.educators}</a>
+          </li>
+          <li>
+            <span class="lbl">Social</span>
+            <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="cgl-rule" />
+
+    <div class="strip">
+      <div>© {year} Common Ground Literacy.</div>
+      <div><em>Cultivative, not performative.</em></div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 96px;
+    padding: 64px 24px 40px;
+    border-top: 2px dotted var(--cgl-hairline);
+    background: var(--cgl-page);
+    color: var(--cgl-ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 48px;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .brand-block img {
+    height: 80px;
+    width: auto;
+    margin-bottom: 8px;
+  }
+  .brand-block .tag {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--cgl-ink);
+    margin: 0 0 4px;
+  }
+  .brand-block .founded {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--cgl-mute);
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cgl-mute);
+    margin: 0 0 14px;
+    font-weight: 700;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .links a {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--cgl-ink);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+    transition: border-color var(--dur-fast) var(--ease);
+  }
+  .links a:hover {
+    border-bottom-color: var(--cgl-teal);
+  }
+
+  .contact .lbl {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cgl-mute);
+    margin-bottom: 2px;
+  }
+  .contact a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--cgl-teal-text);
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .contact a:hover {
+    color: var(--cgl-orange-text);
+  }
+
+  .strip {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--cgl-mute);
+    letter-spacing: 0.06em;
+  }
+  .strip em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+  }
+</style>

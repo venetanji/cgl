@@ -1,0 +1,17 @@
+---
+import Editorial from '../layouts/Editorial.astro';
+import { getEntry, render } from 'astro:content';
+
+const entry = await getEntry('pages', 'research');
+if (!entry) throw new Error('Missing pages/research');
+const { Content } = await render(entry);
+---
+
+<Editorial
+  title={entry.data.title}
+  description={entry.data.summary ?? ''}
+  eyebrow={entry.data.eyebrow}
+  band={entry.data.band ?? 'cream'}
+>
+  <Content />
+</Editorial>
